@@ -31,5 +31,36 @@ final class HomeController extends AbstractController
         ]);
     }
 
+    public function listAuthors()
+    {
+        $authors = array(
+            array('id' => 1,'picture'=> 'assets/images/calculus.png','username' => 'John Doe', 'email' =>'buckstabu1@gmail.com', 'nb_books'=>100),
+            array('id' => 2,'picture'=> 'assets/images/Rammstein.png','username' => 'Jane Smith', 'email' =>'buckstabu2@gmail.com', 'nb_books'=>50),
+            array('id' => 3,'picture'=> 'assets/images/RedHat.png','username' => 'Alice Johnson', 'email' =>'buckstabu3@gmail.com', 'nb_books'=>30),
+        );
+        return $authors;
+    }
+
+    #[Route('/authors', name: 'list_authors')]
+    public function listAuthorsPage(): Response
+    {
+        $auteurs = $this->listAuthors();
+        return $this->render('author/list.html.twig', [
+            'auteurs' => $auteurs,
+        ]);
+    }
+
+    #[Route('/authordetails/{id}', name: 'authorDetails')]
+    public function authorDetails($id)
+    {
+        $authors = $this->listAuthors();
+        foreach ($authors as $author) {
+            if ($author['id'] == $id) {
+                return $this->render('author/showAuthor.html.twig', [
+                    'author' => $author,
+                ]);
+            }
+        }
+    }
 
 }

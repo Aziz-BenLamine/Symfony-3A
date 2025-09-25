@@ -1,0 +1,16 @@
+{# templates/author/show.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de l'auteur{% endblock %}
+
+{% block body %}
+    <h1>Détails de l'auteur</h1>
+    <div>
+        <img src="{{ asset(author.picture) }}" alt="{{ author.username }}" width="100" height="100">
+        <h2>{{ author.username|upper }}</h2>
+        <p>Email: {{ author.email }}</p>
+        <p>Nombre de livres: {{ author.nb_books }}</p>
+    </div>
+
+{% endblock %}
